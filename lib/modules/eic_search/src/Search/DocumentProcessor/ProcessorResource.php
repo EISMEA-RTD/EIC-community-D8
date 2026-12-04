@@ -58,6 +58,17 @@ class ProcessorResource extends DocumentProcessor {
   }
 
   /**
+   * The URL the teaser title links to for a file.
+   *
+   * Root-relative, not absolute: it is stored in the index, and an absolute URL
+   * holds the host of the process that indexed it (Drush has a fixed one), so
+   * the link would leave the site the visitor is on (#39).
+   */
+  protected function fileUrl(FileInterface $file): string {
+    return $this->urlGenerator->generateString($file->getFileUri());
+  }
+
+  /**
    * {@inheritdoc}
    */
   public function supports(array $fields): bool {
@@ -222,8 +233,8 @@ class ProcessorResource extends DocumentProcessor {
       return;
     }
 
-    // Direct, absolute file URL so the teaser title links straight to the file.
-    $document->setField('ss_url', $this->urlGenerator->generateAbsoluteString($file->getFileUri()));
+    // Direct file URL so the teaser title links straight to the file.
+    $document->setField('ss_url', $this->fileUrl($file));
     $document->setField('ss_resource_file_size', (string) ByteSizeMarkup::create((int) $file->getSize()));
     $document->setField('ss_resource_file_ext', strtoupper(pathinfo($file->getFilename(), PATHINFO_EXTENSION)));
     $document->setField('ss_resource_file_mime', $file->getMimeType());

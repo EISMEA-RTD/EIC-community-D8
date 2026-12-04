@@ -95,6 +95,7 @@
         "drupal/stable": "^2.1",
         "drupal/statistics": "^1.0",
         "drupal/subpathauto": "^1.1",
+        "drupal/taxonomy_access_fix": "^4.0",
         "drupal/twig_field_value": "^2.0",
         "drupal/typed_link": "^2.0",
         "drupal/ui_patterns": "^1.2",
